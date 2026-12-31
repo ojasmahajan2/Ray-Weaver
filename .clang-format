@@ -1,0 +1,180 @@
+
+---
+Language: Cpp
+BasedOnStyle: LLVM
+Standard: Latest
+
+# ── Indentation ────────────────────────────────────────────────────
+UseTab: ForIndentation
+TabWidth: 4
+IndentWidth: 4
+ContinuationIndentWidth: 4
+ColumnLimit: 100
+
+NamespaceIndentation: All
+AccessModifierOffset: -4
+IndentAccessModifiers: true
+IndentCaseLabels: true
+IndentCaseBlocks: false
+IndentExternBlock: Indent
+IndentPPDirectives: AfterHash
+IndentRequiresClause: true
+RequiresClausePosition: OwnLine
+IndentGotoLabels: true
+IndentWrappedFunctionNames: true
+
+# ── Qualifier Ordering ─────────────────────────────────────────────
+QualifierAlignment: Custom
+QualifierOrder: ['inline', 'static', 'constexpr', 'type', 'const', 'volatile', 'restrict']
+
+# ── Braces ─────────────────────────────────────────────────────────
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel:        false
+  AfterClass:            false
+  AfterControlStatement: Never
+  AfterEnum:             false
+  AfterFunction:         false
+  AfterNamespace:        false
+  AfterStruct:           false
+  AfterUnion:            false
+  AfterExternBlock:      false
+  BeforeCatch:           true
+  BeforeElse:            true
+  BeforeLambdaBody:      false
+  BeforeWhile:           false
+  IndentBraces:          false
+  SplitEmptyFunction:    false
+  SplitEmptyRecord:      false
+  SplitEmptyNamespace:   false
+
+InsertBraces: false
+RemoveBracesLLVM: false
+
+# ── Line Breaks & Wrapping ─────────────────────────────────────────
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Empty
+AllowShortLambdasOnASingleLine: All
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+AllowShortCompoundRequirementOnASingleLine: true
+
+BreakConstructorInitializers: AfterColon
+PackConstructorInitializers: Never
+ConstructorInitializerIndentWidth: 4
+BreakInheritanceList: AfterColon
+
+# ── Function Arguments & Parameters ───────────────────────────────
+BinPackArguments: false
+BinPackParameters: false
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
+AlignAfterOpenBracket: Align
+
+# ── Alignment ──────────────────────────────────────────────────────
+AlignConsecutiveAssignments:
+  Enabled:          true
+  AcrossEmptyLines: false
+  AcrossComments:   true
+  AlignCompound:    true
+  PadOperators:     true
+
+AlignConsecutiveDeclarations:
+  Enabled:          true
+  AcrossEmptyLines: false
+  AcrossComments:   true
+
+AlignConsecutiveMacros:
+  Enabled:          true
+  AcrossEmptyLines: false
+  AcrossComments:   true
+
+AlignConsecutiveBitFields:
+  Enabled:          true
+  AcrossEmptyLines: false
+  AcrossComments:   true
+
+AlignArrayOfStructures: Left
+AlignOperands: Align
+AlignEscapedNewlines: Right
+AlignTrailingComments:
+  Kind:            Always
+  OverEmptyLines:  1
+
+# ── Spaces ─────────────────────────────────────────────────────────
+SpaceBeforeParens: ControlStatements
+SpaceInEmptyBlock: false
+SpaceInEmptyParentheses: false
+SpacesInParentheses: false
+SpacesInAngles: Never
+SpacesInSquareBrackets: false
+SpaceAfterCStyleCast: false
+SpaceAfterLogicalNot: false
+SpaceAfterTemplateKeyword: true
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeCpp11BracedList: false
+SpaceBeforeCtorInitializerColon: true
+SpaceBeforeInheritanceColon: true
+SpaceBeforeRangeBasedForLoopColon: true
+SpaceBeforeSquareBrackets: false
+SpaceAroundPointerQualifiers: Default
+BitFieldColonSpacing: Both
+
+# ── Includes ───────────────────────────────────────────────────────
+SortIncludes: CaseInsensitive
+IncludeBlocks: Preserve
+
+IncludeCategories:
+  - Regex:    '^"'
+    Priority: 1
+  - Regex:    '^<'
+    Priority: 2
+
+# ── Pointer / Reference ───────────────────────────────────────────
+PointerAlignment: Left
+ReferenceAlignment: Left
+DerivePointerAlignment: false
+
+# ── Blank Lines & Separation ───────────────────────────────────────
+ReflowComments: true
+InsertNewlineAtEOF: true
+KeepEmptyLinesAtTheStartOfBlocks: false
+KeepEmptyLinesAtEOF: false
+MaxEmptyLinesToKeep: 2
+EmptyLineBeforeAccessModifier: Always
+EmptyLineAfterAccessModifier: Always
+SeparateDefinitionBlocks: Always
+
+# ── Templates & Return Types ──────────────────────────────────────
+BreakTemplateDeclarations: Yes
+BreakAfterReturnType: Automatic
+LambdaBodyIndentation: Signature
+BreakBeforeInlineASMColon: OnlyMultiline
+
+# ── Penalties ──────────────────────────────────────────────────────
+PenaltyReturnTypeOnItsOwnLine: 200
+PenaltyBreakBeforeFirstCallParameter: 19
+PenaltyBreakComment: 300
+PenaltyBreakFirstLessLess: 120
+PenaltyBreakString: 1000
+PenaltyExcessCharacter: 1000000
+PenaltyBreakAssignment: 20
+PenaltyBreakOpenParenthesis: 0
+PenaltyBreakTemplateDeclaration: 10
+PenaltyIndentedWhitespace: 0
+
+# ── Language Specifics ────────────────────────────────────────────
+SortUsingDeclarations: Lexicographic
+BreakBeforeConceptDeclarations: Always
+AttributeMacros: ['__capability', '__unused', 'AMMOLITE_API']
+
+# ── Objective-C Compatibility Block ────────────────────────────────
+# Visual Studio / ClangFormat may test or misidentify C++20/C++23 constructs
+# (like attributes or bracketed expressions) as ObjC. Adding this prevents
+# "Configuration file(s) do(es) not support Objective-C" popups.
+---
+Language: ObjC
+BasedOnStyle: LLVM
+...

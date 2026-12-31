@@ -1,0 +1,160 @@
+{
+  "version": 8,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja Multi-Config",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}",
+      "cacheVariables": {
+        "CMAKE_COMPILE_WARNING_AS_ERROR": "ON"
+      }
+    },
+    {
+      "name": "dev-linux",
+      "displayName": "Linux (GCC / Ninja Multi-Config)",
+      "inherits": "base",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++"
+      }
+    },
+    {
+      "name": "dev-windows",
+      "displayName": "Windows (MSVC / Ninja Multi-Config)",
+      "inherits": "base",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl"
+      }
+    },
+    {
+      "name": "ci-linux-sanitize",
+      "displayName": "Linux CI with Sanitizers",
+      "inherits": "dev-linux",
+      "cacheVariables": {
+        "CMAKE_C_FLAGS_DEBUG": "-g -fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_CXX_FLAGS_DEBUG": "-g -fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS_DEBUG": "-fsanitize=address,undefined",
+        "CMAKE_SHARED_LINKER_FLAGS_DEBUG": "-fsanitize=address,undefined"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-base",
+      "hidden": true
+    },
+    {
+      "name": "build-linux-debug",
+      "displayName": "Build Linux Debug",
+      "inherits": "build-base",
+      "configurePreset": "dev-linux",
+      "configuration": "Debug"
+    },
+    {
+      "name": "build-linux-release",
+      "displayName": "Build Linux Release",
+      "inherits": "build-base",
+      "configurePreset": "dev-linux",
+      "configuration": "Release"
+    },
+    {
+      "name": "build-windows-debug",
+      "displayName": "Build Windows Debug",
+      "inherits": "build-base",
+      "configurePreset": "dev-windows",
+      "configuration": "Debug"
+    },
+    {
+      "name": "build-windows-release",
+      "displayName": "Build Windows Release",
+      "inherits": "build-base",
+      "configurePreset": "dev-windows",
+      "configuration": "Release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test-base",
+      "hidden": true,
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "ignore",
+        "stopOnFailure": true
+      }
+    },
+    {
+      "name": "test-linux-debug",
+      "inherits": "test-base",
+      "configurePreset": "dev-linux",
+      "configuration": "Debug"
+    },
+    {
+      "name": "test-windows-debug",
+      "inherits": "test-base",
+      "configurePreset": "dev-windows",
+      "configuration": "Debug"
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "ci-linux",
+      "displayName": "Full CI Pipeline (Linux)",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "dev-linux"
+        },
+        {
+          "type": "build",
+          "name": "build-linux-debug"
+        },
+        {
+          "type": "test",
+          "name": "test-linux-debug"
+        }
+      ]
+    },
+    {
+      "name": "ci-windows",
+      "displayName": "Full CI Pipeline (Windows)",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "dev-windows"
+        },
+        {
+          "type": "build",
+          "name": "build-windows-debug"
+        },
+        {
+          "type": "test",
+          "name": "test-windows-debug"
+        }
+      ]
+    }
+  ]
+}
